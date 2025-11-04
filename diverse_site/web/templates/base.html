@@ -1,0 +1,186 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="{{ queryset.author }}" />
+    <meta name="date" content="2025-1-26" />
+    <meta name="description" content="{{ description }}" />
+    <title>{{ queryset.title }}</title>
+    <link
+      rel="shortcut icon"
+      href="{% static 'static/favicon.ico?v=1' %}"
+      type="image/x-icon"
+    />
+    <link rel="stylesheet" href="{% static 'css/common.css' %}" />
+    <script src="{% static 'font/iconfont.js' %}" defer></script>
+    <script type="module" src="{% static 'js/common.js' %}" defer></script>
+    {% block head %} {% endblock %}
+  </head>
+  <body>
+    <header id="header">
+      <div class="topBar">
+        <h1 class="title" id="title"><a href="/">{{ queryset.title }}</a></h1>
+        <nav>
+          {% for obj in nav %}
+          <a href="{{ obj.href }}">{{obj.title}}</a>
+          {% endfor %}
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <aside class="chat-channel members-box" hidden>
+        <h4>成员</h4>
+        <div class="">内容</div>
+        <input type="text" id="members" name="members" placeholder="搜索成员" />
+        <button type="submit">搜索</button>
+      </aside>
+      <div class="content">{% block content %} {% endblock %}</div>
+      <div class="mySide" id="mySide">
+        <dl class="dlStyle">
+          <dt>
+            <h4>
+              <svg class="icon" aria-hidden="true">
+                <use xlink:href="#icon-guanzhuxuanzhong"></use></svg
+              >关注我
+            </h4>
+            <small>Focus Me</small>
+          </dt>
+          <dd class="focusMe">本站内容仅供学习和参阅，不做任何商业用途。</dd>
+        </dl>
+        <div class="author">
+          <div id="avatar">
+            <img src="{% static 'img/ava.gif' %}" alt="" />
+          </div>
+          <span>麦兜兜</span>
+          <p>踮起脚尖就更接近阳光</p>
+          <div>
+            <strong>309</strong> <strong>2333</strong> <strong>46</strong
+            ><span>运行天数</span><span>今日访问ip</span><span>文章数量</span>
+          </div>
+        </div>
+        <div class="search">
+          <input
+            type="text"
+            id="search"
+            name="search"
+            placeholder="请输入关键字"
+            onfocus="this.placeholder=''"
+            onblur="this.placeholder='请输入关键字'"
+          />
+          <button>搜索</button>
+        </div>
+        <dl class="dlStyle">
+          <dt>
+            <h4>
+              <svg class="icon" aria-hidden="true">
+                <use xlink:href="#icon-lingdang"></use></svg
+              >最新更新
+            </h4>
+            <small>Close New</small>
+          </dt>
+          <dd class="CloseNew">
+            <!-- <p>
+              <iframe
+                width="100%"
+                height="30"
+                src="https://i.tianqi.com/?c=code&a=getcode&id=34&py=fuzhou&icon=1"
+                frameborder="0"
+              ></iframe>
+            </p> -->
+            <p>最近：<strong>麦兜兜</strong> <span>天前 12:15</span></p>
+            <p
+              title="麦兜兜 最后更新了什么叫空手套白狼？看完我惊呆了，大智慧！"
+            >
+              更新了<b>文章</b>
+            </p>
+            <p>历史上的今天:<a>0</a></p>
+          </dd>
+        </dl>
+        <dl class="dlStyle">
+          <dt>
+            <h4>
+              <svg class="icon" aria-hidden="true">
+                <use xlink:href="#icon-qiqiu"></use></svg
+              >说说
+            </h4>
+            <small>Shuo Shuo</small>
+          </dt>
+          <dd class="shuoShuo">
+            <li>
+              <div>7-26</div>
+              <strong
+                >今年夏天不是一般的热，我来给大家推荐几个解暑方法:
+                第一，想想你喜欢的人，心凉半截！
+                第二，想想自己的月收入，心拔凉拔凉地！
+                第三，想想自己的年纪，后背嗖嗖窜凉风！！我试了一下，去热效果很不错。刚刚又心血来潮查询了一下银行卡余额，查完后我默默地盖上被子，把电褥子也插上了！
+                ！.. .. ..我真的不热😂 😂 😂</strong
+              >
+            </li>
+            <li>
+              <div>7-26</div>
+              <strong
+                >今年夏天不是一般的热，我来给大家推荐几个解暑方法:
+                第一，想想你喜欢的人，心凉半截！
+                第二，想想自己的月收入，心拔凉拔凉地！
+                第三，想想自己的年纪，后背嗖嗖窜凉风！！我试了一下，去热效果很不错。刚刚又心血来潮查询了一下银行卡余额，查完后我默默地盖上被子，把电褥子也插上了！
+                ！.. .. ..我真的不热😂 😂 😂</strong
+              >
+            </li>
+            <li>
+              <div>7-26</div>
+              <strong
+                >今年夏天不是一般的热，我来给大家推荐几个解暑方法:
+                第一，想想你喜欢的人，心凉半截！
+                第二，想想自己的月收入，心拔凉拔凉地！
+                第三，想想自己的年纪，后背嗖嗖窜凉风！！我试了一下，去热效果很不错。刚刚又心血来潮查询了一下银行卡余额，查完后我默默地盖上被子，把电褥子也插上了！
+                ！.. .. ..我真的不热😂 😂 😂</strong
+              >
+            </li>
+          </dd>
+        </dl>
+      </div>
+      <aside class="chat-channel chat-box" hidden>
+        <h3 class="chat-title">频道</h3>
+        <div class="chat-content" id="chat-content">
+          <div class="other-message">
+            <img src="/img/ava.gif" alt="头像" class="chat-portrait" />
+            <div class="other-flex">
+              <span class="chat-name">name</span>
+              <p class="other-content">
+                Lorem ipsum dolor sit amet consectetur adipisicing elit.
+              </p>
+            </div>
+          </div>
+          <div class="my-message">
+            <img src="/img/ava.gif" alt="头像" class="chat-portrait" />
+            <div class="my-flex">
+              <span class="chat-name">name</span>
+              <p class="my-content">
+                Lorem ipsum dolor sit amet consectetur adipisicing elit.
+              </p>
+            </div>
+          </div>
+        </div>
+        <form id="chat-form" class="chat-form">
+          <textarea
+            id="chat-input"
+            placeholder="请输入内容"
+            disabled
+            class="chat-input"
+            rows="1"
+          ></textarea>
+
+          <button type="submit" id="chat-sub" class="chat-sub">连接</button>
+        </form>
+      </aside>
+    </main>
+    <footer id="footer">
+      <div class="bottomBar">
+        <p>Copyright&copy;2025. All Rights Reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>

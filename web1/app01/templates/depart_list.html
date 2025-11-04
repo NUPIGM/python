@@ -1,0 +1,33 @@
+{% extends 'layout.html' %}
+{% block content %}
+
+    <div>
+      <div class="container">
+        <a class="btn btn-primary" href="/depart/add">新建部门</a>
+      </div>
+      <div class="panel panel-default container">
+        <div class="panel-heading">部门列表</div>
+      </div>
+      <table class="table container">
+        <thead>
+          <tr>
+            <th scope="col">id</th>
+            <th scope="col">名称</th>
+            <th scope="col">操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for obj in queryset %}
+          <tr>
+            <th scope="row">{{obj.id}}</th>
+            <td>{{obj.title}}</td>
+            <td>
+              <a class="btn btn-primary" href="/depart/{{obj.id}}/edit">编辑</a
+              ><a class="btn btn-danger" href="/depart/delete?nid={{obj.id}}">删除</a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'base.html' %} {% load static %} {% block head %}
+<link rel="stylesheet" href="{% static 'css/video.css' %}" />
+<script src="{% static 'js/hls.js' %}"></script>
+<script src="{% static 'js/video.js' %}"></script>
+{% endblock %} {% block content %}
+<div class="content" id="container">
+  <div class="pack">
+    <div class="cover" onclick="setParams(this.children[0].id)">
+      <img
+        id="20252"
+        class="video"
+        src="https://assets.heimuer.tv/imgs/2019/03/22/deba603f6a9a4f8596cf91da0669591e.jpg"
+        alt="名侦探柯南"
+      />
+      <div class="mask"></div>
+      <span class="score">9.0</span>
+    </div>
+    <p
+      class="caption"
+      onclick="setParams(this.previousElementSibling.children[0].id)"
+    >
+      名侦探柯南
+    </p>
+    <p class="overview">更新至【1210】</p>
+  </div>
+</div>
+{% endblock %}

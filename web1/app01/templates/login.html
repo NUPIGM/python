@@ -1,0 +1,17 @@
+{% extends 'layout.html' %} {% block content %}
+<form  method="post" novalidate class="container">
+  {% csrf_token %}
+
+<div class="form-group">
+  <label for="exampleFormControlInput1" class="form-label">{{ form.username.label}}</label>
+  {{ form.username}}
+  <label for="inputPassword5" class="form-label">Password</label>
+  {{ form.password}}
+  {{ form.password.errors}}
+  {{ form.code}}
+  <img src="/login/img" alt="">
+  {{ form.code.errors}}
+  <input type="submit" value="提交 " class="btn btn-primary">
+</div>
+</form>
+{% endblock %}

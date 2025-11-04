@@ -1,0 +1,17 @@
+{% extends 'layout.html' %} {% block content %}
+<div>
+  <form class="container" method="post" novalidate>
+    {% csrf_token %}
+    <label for="">编辑用户</label>
+    {% for field in form %}
+    <div class="form-group">
+      <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+      {{ field }}
+      <span class="text-danger">{{ field.errors.0 }}</span>
+    </div>
+    {% endfor %}
+
+    <button type="submit" class="btn btn-primary">Submit</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,107 @@
+{% extends 'layout.html' %} {% block content %}
+
+<div class="container">
+  <!-- Button trigger modal -->
+  <button
+    type="button"
+    class="btn btn-primary"
+    data-toggle="modal"
+    data-target="#exampleModal"
+  >
+    新建订单
+  </button>
+
+  <!-- Modal -->
+  <div
+    class="modal fade"
+    id="exampleModal"
+    tabindex="-1"
+    role="dialog"
+    aria-labelledby="exampleModalLabel"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel">Modal title</h5>
+          <button
+            type="button"
+            class="close"
+            data-dismiss="modal"
+            aria-label="Close"
+          >
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body row row-cols-4">
+          <form id="form">
+            {% for field in form %}
+            <label for="">{{ field.label }}</label>
+            {{ field }} {% endfor %}
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">
+            Close
+          </button>
+          <button type="button" id="submit" class="btn btn-primary">
+            Save changes
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <table class="table container">
+    <thead>
+      <tr>
+        <th scope="col">订单号</th>
+        <th scope="col">标题</th>
+        <th scope="col">价格</th>
+        <th scope="col">状态</th>
+        <th scope="col">管理员</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for obj in queryset %}
+      <tr>
+        <th>{{obj.oid}}</th>
+        <td>{{obj.title}}</td>
+        <td>{{obj.price}}</td>
+        <td>{{obj.status}}</td>
+        <td>{{obj.get_admin_display}}</td>
+        <td>
+          <a class="btn btn-primary" href="/admin/{{obj.id}}/edit">编辑</a
+          ><a class="btn btn-danger" href="/admin/delete?nid={{obj.id}}"
+            >删除</a
+          >
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<script>
+document.getElementById("submit").addEventListener("click", function() {
+    // 获取表单数据
+    const formData = new FormData(document.getElementById("form"));
+
+    // 创建一个对象存储表单数据
+  
+    console.log(formData)
+    // 使用 Fetch API 发送请求
+    fetch('/oder/add', {
+        method: 'POST',  // 请求类型
+        body: formData,  // 将数据转换为 JSON 格式
+    })
+    .then(response => response.json())  // 解析 JSON 响应
+    .then(res => {
+        console.log(res);  // 成功时输出响应
+    })
+    .catch(error => {
+        console.error('Error:', error);  // 请求失败时输出错误信息
+    });
+});
+
+</script>
+{% endblock %}
